@@ -62,6 +62,7 @@
         "min_cluster_size": { "type": "integer", "default": 3, "title": "Min. Reads pro Cluster" },
         "min_identity": { "type": "number", "default": 97, "title": "BLAST Min. Identität (%)" },
         "min_coverage": { "type": "number", "default": 80, "title": "BLAST Min. Abdeckung (%)" },
+        "ambiguity_delta": { "type": "number", "default": 0.5, "title": "Ambiguitäts-Schwelle Top-1 vs. Top-2 Art (%)" },
         "min_unclassified_reads": { "type": "integer", "default": 20, "title": "Min. Gesamt-Reads für Unclassified-Export" }
       }
     }
