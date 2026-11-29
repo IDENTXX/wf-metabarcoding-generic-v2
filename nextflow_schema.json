@@ -16,13 +16,23 @@
         "db_choice": {
           "type": "string",
           "title": "Referenzdatenbank",
-          "enum": ["oomycetes_cox", "fusarium_tef", "oomycetes_its", "custom_fasta"],
+          "enum": [
+            "oomycetes_cox",
+            "Insekten_COI",
+            "fusarium_tef",
+            "Plant_psbA",
+            "Plant_rpoC1",
+            "Plant_atpF_atpH",
+            "Plant_MatK",
+            "oomycetes_its",
+            "custom_fasta"
+          ],
           "default": "oomycetes_cox"
         },
         "custom_db_path": {
           "type": "string",
-          "title": "Eigener Datenbank-Pfad",
-          "hidden": true
+          "title": "Eigener Datenbank-Pfad (bei custom_fasta)",
+          "hidden": false
         }
       },
       "required": ["reads", "db_choice"]
@@ -41,12 +51,18 @@
       }
     },
     "advanced": {
-      "title": "Filter",
+      "title": "QC, Clustering & BLAST-Filter",
       "type": "object",
       "fa_icon": "fas fa-cog",
       "properties": {
-        "min_identity": { "type": "number", "default": 90, "title": "Min. Identität (%)" },
-        "min_coverage": { "type": "number", "default": 80, "title": "Min. Abdeckung (%)" }
+        "min_q": { "type": "integer", "default": 15, "title": "Min. Read-Qualität (Q-Score)" },
+        "min_len": { "type": "integer", "default": 150, "title": "Min. Amplicon-Länge (bp)" },
+        "max_len": { "type": "integer", "default": 1000, "title": "Max. Amplicon-Länge (bp)" },
+        "cluster_id": { "type": "number", "default": 0.97, "title": "VSEARCH Clustering-Identität (0.0-1.0)" },
+        "min_cluster_size": { "type": "integer", "default": 3, "title": "Min. Reads pro Cluster" },
+        "min_identity": { "type": "number", "default": 97, "title": "BLAST Min. Identität (%)" },
+        "min_coverage": { "type": "number", "default": 80, "title": "BLAST Min. Abdeckung (%)" },
+        "min_unclassified_reads": { "type": "integer", "default": 20, "title": "Min. Gesamt-Reads für Unclassified-Export" }
       }
     }
   },
